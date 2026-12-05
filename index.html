@@ -19,7 +19,7 @@
 <body>
 
 <h1>Inkbase — Privacy Policy</h1>
-<p class="meta">Last updated: 21 November 2026 &nbsp;·&nbsp; Effective: 21 November 2026 &nbsp;·&nbsp; <a href="zh.html">中文版</a></p>
+<p class="meta">Last updated: 27 November 2026 &nbsp;·&nbsp; Effective: 27 November 2026 &nbsp;·&nbsp; <a href="zh.html">中文版</a></p>
 
 <div class="highlight">
 In short: Inkbase collects no personal information and contains no analytics or advertising SDKs.
@@ -31,18 +31,44 @@ and audited notebooks are never uploaded.
 <p>Inkbase ("the app") is a local-first handwriting app for iPad and iPhone, offering handwritten notes,
 PDF annotation, voice memos and flashcard review.</p>
 
-<h2>2. What we do not collect</h2>
-<p>The app does not collect, upload, sell or share any user data. Specifically:</p>
+<h2>2. What leaves your device (and what does not)</h2>
+<p><strong>Nothing leaves your device automatically.</strong> There is no account and no server of ours.
+Specifically:</p>
 <ul>
   <li><strong>No identity data</strong> — no registration, no phone number, email or name required</li>
-  <li><strong>No note content</strong> — note text, handwriting strokes and flashcard records are never uploaded</li>
-  <li><strong>No recordings</strong> — audio files are stored only in the local app sandbox</li>
-  <li><strong>No PDF content</strong> — imported documents are parsed on device only</li>
-  <li><strong>No device identifiers</strong> — no IDFA, no UUID reporting</li>
-  <li><strong>No third-party SDKs</strong> — no analytics, no advertising, no crash reporting</li>
+  <li><strong>No note content</strong> — note text, handwriting, drawings and flashcard records are never uploaded to us;
+      if you turn on iCloud sync, ordinary notebooks sync to <em>your own</em> iCloud private database (section 4)</li>
+  <li><strong>No recordings, no PDF content, no images</strong> — stored only in the local app sandbox</li>
+  <li><strong>No device identifiers</strong> — no IDFA, no advertising ID, no device UUID</li>
+  <li><strong>No third-party SDKs</strong> — no analytics SDK, no advertising SDK, no crash-reporting SDK</li>
 </ul>
+<p>What the app <em>does</em> keep is local diagnostics and usage counts, described in section 3.
+They are written to this device only, they can be switched off, and they leave the device only
+if you personally export them.</p>
 
-<h2>3. Where your data is stored</h2>
+<h2>3. Diagnostics and usage data (on-device only)</h2>
+<p>You can answer "is this app stable for me" without any of it going to us. That is what this section is about.</p>
+<ul>
+  <li><strong>Crashes and hangs</strong> — Apple's <em>MetricKit</em> framework hands the app a diagnostic report on the
+      next launch: call stack summary, app version, iOS version and device model. MetricKit is part of iOS,
+      not a third-party service, and the report is delivered to the app on your device.</li>
+  <li><strong>Usage counts</strong> — a counter of: app launches, first handwriting stroke, first flashcard created,
+      first successful export, paywall shown/tapped, purchase completed, and number of successful exports.</li>
+  <li><strong>Never recorded</strong> — note titles or text, handwriting or images, search terms, clipboard,
+      screenshots, contacts, location, advertising identifiers.</li>
+  <li><strong>Where it is stored</strong> — inside the app sandbox (<code>usage-counters.json</code>,
+      <code>diagnostics.json</code>), on this device only.</li>
+  <li><strong>Retention</strong> — at most 50 diagnostic records on the device; older ones are dropped automatically.</li>
+  <li><strong>Switch</strong> — Settings → Inkbase → Diagnostics &amp; feedback. It is on by default and described on
+      first launch. Turning it off stops even the on-device counting.</li>
+  <li><strong>Export</strong> — "Export diagnostics" writes a plain-text file you can send to us yourself.
+      Nothing is transmitted unless you send it.</li>
+  <li><strong>Deletion</strong> — "Delete local diagnostics" erases the counters and all diagnostic records immediately.</li>
+</ul>
+<p>Because there is no aggregation backend, we cannot produce a fleet-wide crash rate, and we do not pretend to:
+the numbers shown in the app are this device's numbers.</p>
+
+<h2>4. Where your data is stored</h2>
 <p>All data lives inside the app sandbox on your device:</p>
 <ul>
   <li>Note database: the app's Documents directory</li>
@@ -56,9 +82,24 @@ PDF annotation, voice memos and flashcard review.</p>
       use the in-app export feature to keep your own backup</li>
 </ul>
 
-<h2>4. iCloud sync (optional, off by default)</h2>
-<p>The app does not connect to the network and uploads nothing by default. iCloud sync is an
-<strong>optional feature you turn on yourself</strong>, used to keep notes in step across your devices.</p>
+<h2>5. iCloud sync (optional, off by default)</h2>
+<p><strong>What leaves your device, and only when you ask for it.</strong> With everything left at
+its default, your notes stay in the app sandbox. Data leaves the device in exactly three cases,
+each one started by you:</p>
+<ul>
+  <li><strong>iCloud sync</strong> (off by default) — when you turn it on, note text, handwriting
+      strokes, PDF annotations and flashcard review records of ordinary notebooks are written to the
+      <strong>iCloud private database under your own Apple ID</strong>. Apple hosts that copy; we cannot
+      read it. Turning sync off keeps local data and stops further cloud updates.</li>
+  <li><strong>Diagnostics</strong> — crash records and usage counters are stored <strong>on this device
+      only</strong>. Nothing is uploaded automatically. They leave only if you tap
+      "Export diagnostics" and choose where to send the file.</li>
+  <li><strong>AI features</strong> — handwriting recognition and the built-in AI actions run on device.
+      If you explicitly configure a remote AI provider (for example your own OpenAI or DeepSeek key),
+      the text you submit is sent to <strong>that provider's endpoint</strong> together with a
+      per-install device identifier header (<code>X-Device-Id</code>); no account, name or email is
+      attached. Leave the provider unconfigured and no request is made.</li>
+</ul>
 <ul>
   <li><strong>Off by default.</strong> If you do not enable it, your data never leaves your device.</li>
   <li>When enabled, the text, handwriting strokes, PDF annotations and flashcard review records of
@@ -73,7 +114,7 @@ PDF annotation, voice memos and flashcard review.</p>
 <p>If you separately enable iOS device backup in iCloud, the app sandbox may be included in that backup.
 Such backups are controlled by Apple and your Apple ID; the app cannot access them.</p>
 
-<h2>5. What we do not do</h2>
+<h2>6. What we do not do</h2>
 <ul>
   <li>We do not collect usage statistics or behavioural analytics</li>
   <li>We do not include third-party analytics SDKs, advertising SDKs or tracking code</li>
@@ -81,7 +122,7 @@ Such backups are controlled by Apple and your Apple ID; the app cannot access th
   <li>We do not sell or share any note content</li>
 </ul>
 
-<h2>6. How speech transcription works</h2>
+<h2>7. How speech transcription works</h2>
 <p>Transcription uses the system's <strong>on-device recognition</strong> capability:</p>
 <ul>
   <li>Audio data does not leave your device</li>
@@ -90,7 +131,7 @@ Such backups are controlled by Apple and your Apple ID; the app cannot access th
       the recording itself is still saved locally in full</li>
 </ul>
 
-<h2>7. Permissions</h2>
+<h2>8. Permissions</h2>
 <p>The app requests permissions only where a real feature needs them:</p>
 <ul>
   <li><strong>Microphone</strong> — for voice memos. Used only while you hold the record button.</li>
@@ -102,13 +143,13 @@ Such backups are controlled by Apple and your Apple ID; the app cannot access th
 <p>All permissions can be revoked in system settings at any time; the related feature stops working,
 and nothing else is affected.</p>
 
-<h2>8. Children</h2>
+<h2>9. Children</h2>
 <p>The app contains no advertising, no paid-push mechanics, no lotteries and no stranger social features,
 and does not target content or recommendations at minors. Because the app collects no personal information
 at all, it collects no personal information from children. If a minor uses the app, we suggest doing so
 with a guardian nearby.</p>
 
-<h2>9. Your rights</h2>
+<h2>10. Your rights</h2>
 <p>Because your data lives entirely on your device, you have complete control:</p>
 <ul>
   <li><strong>Access</strong> — everything is visible in the app</li>
@@ -116,15 +157,16 @@ with a guardian nearby.</p>
   <li><strong>Delete</strong> — deleted items go to Trash, are cleared after 30 days, or can be erased immediately</li>
   <li><strong>Export</strong> — Markdown, plain text and Anki packages; your data leaves with you</li>
   <li><strong>Revoke permissions</strong> — Settings → Inkbase</li>
+  <li><strong>Diagnostics</strong> — switch off, export or delete at any time (section 3)</li>
 </ul>
-<p>Since we never collected your personal information, there is no "request deletion from us" step —
-the data was always in your hands.</p>
+<p>Since we never receive your personal information on any server, there is no "request deletion from us" step —
+the data was always in your hands, including the local diagnostics described in section 3.</p>
 
-<h2>10. Changes to this policy</h2>
+<h2>11. Changes to this policy</h2>
 <p>If this policy changes we update it in the app's Privacy &amp; Compliance page and change the date at the
 top of this page. Material changes are announced prominently in the app.</p>
 
-<h2>11. Contact</h2>
+<h2>12. Contact</h2>
 <p>For any question about this policy, or about your data, write to <a href="mailto:1272363703@qq.com">1272363703@qq.com</a>. We reply within 7 days.</p>
 <p>For usage help and common questions, see the <a href="support.html">Support page</a>.</p>
 

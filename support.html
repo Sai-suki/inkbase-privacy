@@ -57,8 +57,10 @@ visible as context while you recall the hidden one.</p>
 no account required.</p>
 
 <h3>Where is my data stored?</h3>
-<p>Inside the app sandbox on your device, encrypted with AES-GCM. There is no account, no upload and no
-third-party SDK. See the <a href="index.html">Privacy Policy</a> for details.</p>
+<p>Inside the app sandbox on your device; the archive (note text and metadata) is encrypted with AES-GCM. <b>Handwriting, images, PDFs and recordings are stored locally as plaintext files</b> (protected by iOS data protection when the device is locked), without app-level encryption. There is no account
+system and no third-party SDK. Data leaves the device in only three cases, each started by you:
+turning on iCloud sync, exporting a diagnostics file yourself, or configuring your own remote AI
+provider. See the <a href="index.html">privacy policy</a> for details.</p>
 
 <h3>Does it sync between devices?</h3>
 <p>iCloud sync is optional and off by default. When you turn it on, ordinary notebooks sync through your own
